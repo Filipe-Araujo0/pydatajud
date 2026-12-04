@@ -112,6 +112,15 @@ Endpoint: https://api-publica.datajud.cnj.jus.br/api_publica_tjsp/_search
 
 Um número inválido gera uma exceção de validação explícita. Isso torna o resolvedor útil mesmo para aplicações que não precisam consultar o DataJud: ele pode validar entradas, normalizar identificadores e encaminhar cada processo ao tribunal correto antes de qualquer chamada externa.
 
+<!-- Atualizado em: 2026-12-04T17:25:05-03:00 -->
+Para sugerir a correção de um número, `calculate_cnj_check_digit` retorna os dois dígitos esperados sem validar os dois dígitos informados. Aceita um número com separadores ou com 20 dígitos e não consulta a API:
+
+```python
+from pydatajud import calculate_cnj_check_digit
+
+assert calculate_cnj_check_digit("0000047-01.2099.8.19.0001") == "98"
+```
+
 ## API key pública do DataJud
 
 A API pública do DataJud usa uma chave pública no cabeçalho `Authorization: APIKey ...`.

@@ -86,6 +86,16 @@ def format_cnj_process_number(process_number: str) -> str:
     )
 
 
+def _check_digit(digits_without_check_digit: str) -> str:
+    return f"{98 - int(digits_without_check_digit + '00') % 97:02d}"
+
+
+def calculate_cnj_check_digit(process_number: str) -> str:
+    """Return the expected two-digit CNJ check digit, ignoring the supplied one."""
+    normalized = normalize_cnj_process_number(process_number)
+    return _check_digit(normalized[:7] + normalized[9:])
+
+
 def parse_cnj_process_number(process_number: str) -> CNJProcessNumberParts:
     normalized = normalize_cnj_process_number(process_number)
     formatted = format_cnj_process_number(normalized)
@@ -106,10 +116,11 @@ def parse_cnj_process_number(process_number: str) -> CNJProcessNumberParts:
 
 
 def is_valid_cnj_process_number(parts: CNJProcessNumberParts) -> bool:
-    op_dv = int(parts.sequencial) % 97
-    op1 = int(f"{op_dv}{parts.ano}{parts.justica}{parts.tribunal:02d}") % 97
-    op2 = int(f"{op1}{parts.origem}{parts.dv}") % 97
-    return op2 == 1
+    digits_without_check_digit = (
+        f"{parts.sequencial}{parts.ano}{parts.justica}"
+        f"{parts.tribunal:02d}{parts.origem}"
+    )
+    return parts.dv == _check_digit(digits_without_check_digit)
 
 
 def resolve_datajud_alias(process_number: str) -> str:

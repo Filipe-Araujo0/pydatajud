@@ -2,20 +2,21 @@ Legend: path:{lines}  (lines = total number of lines via wc -l)
 .
 └── .
     ├── AGENTS.md:246
-    ├── CHANGELOG.md:66
+    ├── CHANGELOG.md:77
     ├── CODE_OF_CONDUCT.md:13
     ├── CONTRIBUTING.md:98
     ├── LICENSE:21
-    ├── README.md:237
+    ├── README.md:246
     ├── RELEASE.md:30
     ├── SECURITY.md:15
+    ├── bugs
+    │   └── 2026-12-04-cnj-check-digit.md:15
     ├── docs
-    │   └── datajud-resolver.md:117
-    ├── gitree.txt:39
+    │   └── datajud-resolver.md:119
     ├── pyproject.toml:89
     ├── src
     │   └── pydatajud
-    │       ├── __init__.py:51
+    │       ├── __init__.py:53
     │       ├── cli.py:96
     │       ├── client.py:458
     │       ├── client_modules
@@ -23,7 +24,7 @@ Legend: path:{lines}  (lines = total number of lines via wc -l)
     │       │   └── movements_delta.py:343
     │       ├── exceptions.py:26
     │       ├── py.typed:1
-    │       └── resolver.py:144
+    │       └── resolver.py:155
     └── tests
         ├── e2e
         │   ├── conftest.py:83
@@ -34,6 +35,6 @@ Legend: path:{lines}  (lines = total number of lines via wc -l)
         │   └── test_pagination.py:91
         ├── test_cli.py:129
         ├── test_client.py:472
-        └── test_resolver.py:76
+        └── test_resolver.py:105
 
-9 directories, 27 files
+10 directories, 27 files

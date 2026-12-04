@@ -1,5 +1,6 @@
 import pytest
 
+from pydatajud import calculate_cnj_check_digit
 from pydatajud.exceptions import (
     InvalidCNJProcessNumberError,
     UnsupportedTribunalForDataJudError,
@@ -69,6 +70,34 @@ def test_resolve_datajud_search_url() -> None:
 def test_invalid_number_raises(process_number: str) -> None:
     with pytest.raises(InvalidCNJProcessNumberError):
         resolve_datajud_alias(process_number)
+
+
+@pytest.mark.parametrize(
+    ("invalid", "valid"),
+    [
+        ("0000034-99.2099.8.19.0001", "0000034-02.2099.8.19.0001"),
+        ("0000060-00.2099.8.19.0001", "0000060-97.2099.8.19.0001"),
+        ("0000047-01.2099.8.19.0001", "0000047-98.2099.8.19.0001"),
+    ],
+)
+def test_parse_requires_the_exact_check_digit(invalid: str, valid: str) -> None:
+    assert parse_cnj_process_number(valid).formatted == valid, (
+        "The canonical check digit must continue to be accepted"
+    )
+    with pytest.raises(InvalidCNJProcessNumberError, match="Dígito verificador"):
+        parse_cnj_process_number(invalid)
+    assert calculate_cnj_check_digit(invalid) == valid[8:10], (
+        "The expected check digit must be independent of the supplied digit"
+    )
+    assert (
+        calculate_cnj_check_digit(invalid.replace(".", "").replace("-", ""))
+        == valid[8:10]
+    ), "The calculation must also support unformatted CNJ numbers"
+
+
+def test_calculate_check_digit_requires_twenty_digits() -> None:
+    with pytest.raises(InvalidCNJProcessNumberError, match="Formato inválido"):
+        calculate_cnj_check_digit("123")
 
 
 def test_unsupported_branch_raises() -> None:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pydatajud"
-version = "0.2.0"
+version = "0.2.1"
 description = "Verificação eficiente de novas movimentações na API pública do DataJud"
 readme = "README.md"
 license = "Unlicense"

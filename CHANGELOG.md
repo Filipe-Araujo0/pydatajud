@@ -8,6 +8,17 @@ O formato segue a ideia de manter versões legíveis por humanos e tags semânti
 
 Nenhuma mudança registrada.
 
+## [0.2.1] - 2026-12-04
+<!-- Escrito em: 2026-12-04T17:25:05-03:00 -->
+
+### Added
+
+- `calculate_cnj_check_digit(...)` calcula o dígito verificador esperado localmente, mesmo quando o número contém um dígito incorreto.
+
+### Fixed
+
+- A validação CNJ compara o dígito com o valor exato da fórmula oficial, rejeitando valores diferentes que produziam o mesmo resto na divisão por 97.
+
 ## [0.2.0] - 2026-08-05
 <!-- Atualizado em: 2026-08-05T11:42:22-03:00 -->
 

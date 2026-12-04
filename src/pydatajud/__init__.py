@@ -21,6 +21,7 @@ from pydatajud.exceptions import (
     UnsupportedTribunalForDataJudError,
 )
 from pydatajud.resolver import (
+    calculate_cnj_check_digit,
     format_cnj_process_number,
     normalize_cnj_process_number,
     resolve_datajud_alias,
@@ -44,6 +45,7 @@ __all__ = [
     "extract_movements_delta",
     "InvalidCNJProcessNumberError",
     "UnsupportedTribunalForDataJudError",
+    "calculate_cnj_check_digit",
     "format_cnj_process_number",
     "normalize_cnj_process_number",
     "resolve_datajud_alias",

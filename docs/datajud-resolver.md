@@ -48,11 +48,13 @@ Neste caso:
 
 ## Validação antes da resolução
 
+<!-- Atualizado em: 2026-12-04T17:25:05-03:00 -->
+
 Antes de resolver o endpoint, o `pydatajud`:
 
 - remove pontuação e mantém os 20 dígitos;
 - reconstrói o formato CNJ quando necessário;
-- valida o dígito verificador por módulo 97;
+- compara o dígito informado com o valor exato calculado por módulo 97;
 - só então extrai `J` e `TR`.
 
 Isso evita consultar o DataJud com números estruturalmente inválidos e torna o
